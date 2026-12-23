@@ -379,6 +379,18 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 .commit{position:relative;overflow:hidden;padding-bottom:44px}
 .commit::after{content:"";position:absolute;left:28px;bottom:22px;width:48px;height:5px;border-radius:5px;background:var(--green);transition:width .7s var(--ease)}
 .commit:hover::after,.commit:focus-within::after{width:calc(100% - 56px)}
+/* Por que Kerning: valores */
+.kerning p + p{margin-top:12px!important}
+.valores{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.valores ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:0}
+.valores li{font:500 14px/1 'Poppins',system-ui,sans-serif;padding:9px 16px;border-radius:999px;background:var(--green);color:var(--ink)}
+/* Estúdio: texto da esquerda centralizado em relação ao cartão */
+.studio-text{grid-template-rows:1fr auto auto auto 1fr;align-items:start}
+.studio-text>.eyebrow{grid-row:2}
+.studio-text>h2{grid-row:3}
+.studio-text>p{grid-row:4}
+.studio-text>.kerning{grid-row:1 / -1;align-self:center}
+@media (max-width:860px){.studio-text{display:block}}
 </style>
 </head>
 <body>
@@ -552,9 +564,13 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
       <p class="rv">O Kerning Studio nasceu para ajudar profissionais que fazem um ótimo trabalho a serem encontrados e escolhidos com confiança. Cada projeto é acompanhado de perto, do primeiro contato à publicação.</p>
       <div class="kerning rv">
         <small>Por que Kerning</small>
-        <p>Kerning é o ajuste do espaço entre as letras. Um detalhe que quase ninguém percebe, mas que todo mundo sente quando está certo. É com esse cuidado que trabalhamos.</p>
+        <p>No design, kerning é o ajuste do espaço entre as letras até que tudo fique em equilíbrio. É um trabalho de cuidado e de olhar criativo: nada fica fora do lugar, nada fica sem vida. É assim que pensamos cada projeto.</p>
+        <p>A gente faz o mesmo com o seu trabalho: organiza, equilibra e dá forma criativa ao que você já faz de melhor.</p>
+        <div class="valores">
+          <small>Nossos valores</small>
+          <ul><li>Equilíbrio</li><li>Ordem</li><li>Criatividade</li></ul>
+        </div>
       </div>
-      <div class="sign rv"><b>Flávio Ferreira</b><span>Designer e fundador</span></div>
     </div>
   </div>
 </section>
