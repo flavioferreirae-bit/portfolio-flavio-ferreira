@@ -1,3 +1,5 @@
-# Portfólio — Flávio Ferreira
+# Kerning Studio — site
 
-Designer Gráfico e Web Designer. Site estático (HTML, CSS e JS).
+Landing pages e sites institucionais para profissionais, clínicas e escritórios. Site estático (HTML, CSS e JS).
+
+O portfólio pessoal anterior está em `index-portfolio.html`.

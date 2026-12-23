@@ -3,156 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flávio Ferreira — Designer Gráfico e Web Designer</title>
-<meta name="claude:search" content="Site de portfólio pessoal de um designer gráfico e web designer. Mostra serviços de branding, web design e marketing digital, uma galeria de projetos de identidade visual que abre em tela cheia, experiência profissional e contato por e-mail e WhatsApp. Visual limpo em off-white, preto e azul, com fonte Poppins.">
-<meta name="description" content="Flávio Ferreira: designer gráfico, web designer e direção de arte. Identidade visual, branding, sites e comunicação digital.">
+<title>Kerning Studio — Sites para profissionais, clínicas e escritórios</title>
+<meta name="claude:search" content="Site do Kerning Studio, estúdio de criação de landing pages e sites institucionais para profissionais liberais, clínicas e escritórios. Apresenta as dores dos clientes, as soluções, os segmentos atendidos, o método em cinco etapas, os compromissos do estúdio, quem é o designer, perguntas frequentes e convite para agendar um diagnóstico de posicionamento pelo WhatsApp. Visual equilibrado em off-white, cinza, preto e azul.">
+<meta name="description" content="Kerning Studio: landing pages e sites institucionais para profissionais, clínicas e escritórios, feitos com o mesmo cuidado que você tem com seus clientes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#00008A; --blue-2:#1a1aa8;
-  --off:#F7F6F2; --paper:#FFFFFF;
-  --ink:#0E0E10; --gray:#6E6E73; --line:#E2E0DA; --gray-2:#C9C7C1;
-  --r:14px; --max:1180px;
+  --blue:#00008A; --blue-2:#1a1aa8; --blue-soft:#E8E8F6;
+  --off:#F7F6F2; --soft:#EFEDE7; --paper:#FFFFFF;
+  --ink:#0E0E10; --gray:#5F5F66; --line:#E2E0DA;
+  --r:14px; --max:1140px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Poppins',system-ui,sans-serif;background:var(--off);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--off);color:var(--ink);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-section{padding:120px 0}
-.eyebrow{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--blue)}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-top:18px}
-.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .2s,background .2s,color .2s,border-color .2s}
-.btn svg{width:18px;height:18px}
+section{padding:112px 0}
+.soft{background:var(--soft)}
+.eyebrow{font-size:13px;font-weight:500;color:var(--blue);margin-bottom:14px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.02em;max-width:720px}
+.intro{color:var(--gray);font-size:17px;max-width:560px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:500;font-size:15px;line-height:1.3;transition:background .2s,transform .2s}
+.btn svg{width:18px;height:18px;flex:none}
 .btn-primary{background:var(--blue);color:#fff}
 .btn-primary:hover{background:var(--blue-2);transform:translateY(-2px)}
-.btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{transform:translateY(-2px)}
 
-/* NAV */
-header{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.scrolled{border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{font-weight:600;font-size:19px;letter-spacing:-.02em}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{font-weight:600;font-size:19px;letter-spacing:-.01em}
 .logo span{color:var(--blue)}
-.nav ul{display:flex;gap:36px;list-style:none;font-size:14px;color:var(--gray)}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:14px;color:var(--gray)}
 .nav ul a:hover{color:var(--ink)}
-.nav .btn{height:42px;padding:0 20px;font-size:14px}
+.nav .btn{min-height:42px;padding:8px 20px;font-size:14px}
 
-/* HERO */
-.hero{padding:90px 0 110px}
-.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:72px;align-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,70px);line-height:1.05;font-weight:600;letter-spacing:-.035em;margin:26px 0 28px}
+.hero{padding:110px 0 120px}
+.hero h1{font-size:clamp(36px,5.2vw,64px);line-height:1.1;font-weight:600;letter-spacing:-.03em;max-width:900px}
 .hero h1 em{font-style:normal;color:var(--blue)}
-.hero p.lead{font-size:18px;color:var(--gray);max-width:520px;font-weight:400}
-.hero .ctas{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
-.roles{display:flex;gap:8px;flex-wrap:wrap}
-.roles span{font-size:13px;font-weight:500;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
-.photo{position:relative;padding:22px}
-.photo .frame{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#ddd}
-.photo .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.photo .block{position:absolute;right:0;bottom:0;width:58%;height:62%;background:var(--blue);border-radius:var(--r);z-index:-1}
-.photo .mark{position:absolute;width:18px;height:18px;border-color:var(--ink);border-style:solid;opacity:.55}
-.photo .tl{top:0;left:0;border-width:1.5px 0 0 1.5px}
-.photo .tr{top:0;right:0;border-width:1.5px 1.5px 0 0}
-.photo .bl{bottom:0;left:0;border-width:0 0 1.5px 1.5px}
-.photo .swatch{position:absolute;left:-6px;bottom:56px;background:var(--paper);border-radius:10px;padding:10px 14px 10px 10px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.08);font-size:12px;line-height:1.3}
-.photo .swatch i{width:30px;height:30px;border-radius:6px;background:var(--blue)}
-.photo .swatch b{font-weight:600;display:block}
-.photo .swatch small{color:var(--gray)}
+.hero .lead{font-size:19px;color:var(--gray);max-width:560px;margin:28px 0 44px}
 
-/* SERVIÇOS */
-.services{background:var(--paper)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px}
-.sec-head p{max-width:380px;color:var(--gray)}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.svc{padding:40px 36px 8px 0}
-.svc + .svc{padding-left:36px;border-left:1px solid var(--line)}
-.svc .num{font-size:13px;color:var(--blue);font-weight:600}
-.svc h3{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:16px 0 12px}
-.svc p{color:var(--gray);font-size:15px}
-.svc ul{list-style:none;margin-top:22px;font-size:14px}
-.svc li{padding:9px 0;border-top:1px dashed var(--line)}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pain{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px}
+.pain h3{font-size:19px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
+.pain dl{margin-top:22px}
+.pain dt{font-size:12px;font-weight:500;color:var(--gray);margin-top:16px}
+.pain dd{font-size:15px;color:var(--ink)}
+.pain dd.sol{color:var(--blue);font-weight:500}
 
-/* TRABALHOS */
-.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.card{cursor:pointer;text-align:left;background:none;border:0;font:inherit;color:inherit}
-.card .thumb{border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#e9e8e3}
-.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card:hover .thumb img{transform:scale(1.04)}
-.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 2px 0}
-.card h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
-.card .tag{font-size:13px;color:var(--gray);white-space:nowrap}
-.card .more{display:inline-block;margin-top:4px;font-size:13px;color:var(--blue);font-weight:500;opacity:0;transform:translateX(-6px);transition:.3s}
-.card:hover .more{opacity:1;transform:none}
-.card.wide{grid-column:span 2}
-.card.wide .thumb{aspect-ratio:21/9}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.sol-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:38px 34px}
+.sol-card h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.sol-card > p{color:var(--gray);margin-top:10px}
+.sol-card ul{list-style:none;margin-top:24px;font-size:15px}
+.sol-card li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.sol-card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:10px;flex:none}
+.sol-card .note{margin-top:22px;font-size:13px;color:var(--gray)}
 
-/* SOBRE */
-.about{background:var(--paper)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:96px}
-.about-text p{color:var(--gray);font-size:17px;margin-top:24px;max-width:480px}
-.facts{display:flex;gap:40px;margin-top:40px}
-.facts div{font-size:13px;color:var(--gray)}
-.facts b{display:block;font-size:15px;color:var(--ink);font-weight:600}
-.xp{list-style:none}
-.xp li{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}
-.xp li:last-child{border-bottom:1px solid var(--line)}
-.xp h4{font-size:15px;font-weight:600}
-.xp p{font-size:15px;color:var(--gray)}
+.who-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:56px}
+.who{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
+.who h3{font-size:16px;font-weight:600}
+.who p{font-size:14px;color:var(--gray);margin-top:8px;line-height:1.6}
 
-/* CONTATO */
-.contact{background:var(--blue);color:#fff;padding:120px 0}
-.contact .eyebrow{color:rgba(255,255,255,.7)}
-.contact .eyebrow::before{background:#fff}
-.contact h2{font-size:clamp(34px,5vw,60px);max-width:760px}
-.contact p{color:rgba(255,255,255,.75);margin-top:20px;max-width:480px;font-size:17px}
-.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
-.c-link{display:flex;justify-content:space-between;align-items:center;padding:28px 30px;border:1px solid rgba(255,255,255,.25);border-radius:var(--r);transition:background .25s,color .25s}
-.c-link:hover{background:#fff;color:var(--blue)}
-.c-link small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.c-link b{font-size:20px;font-weight:500;letter-spacing:-.01em}
-.c-link svg{width:26px;height:26px;flex:none}
-footer{background:var(--ink);color:#9a9aa0;font-size:13px;padding:28px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.steps li{padding:28px 24px 0 0}
+.steps li + li{padding-left:24px;border-left:1px solid var(--line)}
+.steps .num{font-size:13px;font-weight:600;color:var(--blue)}
+.steps h3{font-size:17px;font-weight:600;margin:10px 0 8px}
+.steps p{font-size:14px;color:var(--gray);line-height:1.6}
+.steps-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+.steps-foot p{font-size:17px;font-weight:500}
 
-/* LIGHTBOX */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,14,.94);display:none;flex-direction:column}
-.lb.open{display:flex}
-.lb-top{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;color:#fff}
-.lb-top h3{font-weight:600;font-size:18px}
-.lb-top p{font-size:13px;color:#a7a7ad}
-.lb-x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
-.lb-body{flex:1;overflow:auto;padding:0 28px 40px}
-.lb-body img{max-width:1200px;width:100%;margin:0 auto 20px;border-radius:10px}
+.commit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.commit{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px}
+.commit .ic{width:40px;height:40px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.commit .ic svg{width:20px;height:20px}
+.commit h3{font-size:18px;font-weight:600;margin:20px 0 8px}
+.commit p{font-size:15px;color:var(--gray)}
 
-/* REVEAL */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.studio-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
+.studio-photo{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#ddd}
+.studio-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.studio-text p{color:var(--gray);font-size:17px;margin-top:20px;max-width:560px}
+.kerning{margin-top:32px;padding:24px 26px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);max-width:560px}
+.kerning small{font-size:12px;font-weight:500;color:var(--blue)}
+.kerning p{margin-top:6px !important;font-size:15px !important;color:var(--ink) !important}
+.sign{margin-top:28px;font-size:15px}
+.sign b{font-weight:600;display:block}
+.sign span{color:var(--gray);font-size:14px}
+
+.faq{max-width:820px;margin-top:48px}
+.faq details{border-top:1px solid #D9D6CF}
+.faq details:last-child{border-bottom:1px solid #D9D6CF}
+.faq summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;font-weight:500;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--blue);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 44px 26px 0;color:var(--gray);font-size:15px}
+
+.final{background:var(--ink);color:#fff;padding:120px 0}
+.final .eyebrow{color:#A9A9F5}
+.final h2{font-size:clamp(32px,4.4vw,52px);max-width:780px}
+.final p{color:rgba(255,255,255,.72);margin:22px 0 44px;max-width:560px;font-size:17px}
+.final .row{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.final .alt{font-size:15px;color:rgba(255,255,255,.75);border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+.final .alt:hover{color:#fff}
+
+footer{background:var(--off);font-size:14px;color:var(--gray);padding:48px 0 36px;border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot .logo{color:var(--ink)}
+.foot p{margin-top:10px;max-width:320px}
+.foot h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.foot li{list-style:none;padding:3px 0}
+.foot a:hover{color:var(--ink)}
+.copy{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:52px;height:52px;border-radius:50%;background:var(--paper);color:var(--blue);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.08);transition:transform .2s}
+.wa:hover{transform:translateY(-2px)}
+.wa svg{width:24px;height:24px}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
-@media (max-width:900px){
-  section{padding:84px 0}
-  .nav ul{display:none}
-  .hero{padding:48px 0 80px}
-  .hero-grid,.about-grid{grid-template-columns:1fr;gap:56px}
-  .photo{max-width:420px}
-  .sec-head{flex-direction:column;align-items:start;gap:16px;margin-bottom:44px}
-  .svc-grid{grid-template-columns:1fr}
-  .svc,.svc + .svc{padding:32px 0;border-left:0}
-  .svc + .svc{border-top:1px solid var(--line)}
-  .work-grid{grid-template-columns:1fr}
-  .card.wide{grid-column:auto}
-  .card.wide .thumb{aspect-ratio:16/10}
-  .xp li{grid-template-columns:1fr;gap:6px}
-  .card .meta{flex-direction:column;gap:2px}
-  .card .more{display:none}
-  .contact-links{grid-template-columns:1fr}
-  .c-link b{font-size:17px}
+@media (max-width:1000px){
+  .who-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr;border-top:0}
+  .steps li,.steps li + li{padding:22px 0;border-left:0;border-top:1px solid var(--line)}
 }
+@media (max-width:860px){
+  section{padding:80px 0}
+  .nav ul{display:none}
+  .hero{padding:64px 0 84px}
+  .pains,.sol-grid,.commit-grid,.studio-grid,.foot{grid-template-columns:1fr}
+  .studio-grid{gap:44px}
+  .studio-photo{max-width:380px}
+  .who-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){.nav .btn{display:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -160,154 +152,212 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#top" class="logo">flávio ferreira<span>.</span></a>
+    <a href="#top" class="logo">kerning studio<span>.</span></a>
     <ul>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#trabalhos">Trabalhos</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#contato">Contato</a></li>
+      <li><a href="#estudio">O estúdio</a></li>
+      <li><a href="#metodo">Como trabalhamos</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#para-quem">Para quem</a></li>
     </ul>
-    <a class="btn btn-primary" href="https://wa.me/5598984665027?text=Ol%C3%A1%2C%20Fl%C3%A1vio!%20Vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">Fale comigo</a>
+    <a class="btn btn-primary js-diag" href="#">Agendar diagnóstico</a>
   </div>
 </header>
 
+<main>
+
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="roles rv">
-        <span>Designer Gráfico</span><span>Web Designer</span><span>Direção de Arte</span>
-      </div>
-      <h1 class="rv">Design que dá <em>forma e direção</em> a marcas.</h1>
-      <p class="lead rv">Identidade visual, sites e comunicação digital pensados a partir do posicionamento e dos objetivos de cada negócio.</p>
-      <div class="ctas rv">
-        <a class="btn btn-primary" href="#trabalhos">Ver trabalhos
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#contato">Entrar em contato</a>
-      </div>
-    </div>
-    <div class="photo rv">
-      <span class="mark tl"></span><span class="mark tr"></span><span class="mark bl"></span>
-      <div class="frame"><img src="img/flavio.jpg" alt="Flávio Ferreira, designer gráfico e web designer"></div>
-      <div class="block"></div>
-      <div class="swatch"><i></i><div><b>Flávio E. F. de Sousa</b><small>Disponível para novos projetos</small></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="services" id="servicos">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow rv">O que eu faço</div><h2 class="rv">Três frentes, uma mesma direção.</h2></div>
-      <p class="rv">Criatividade com visão estratégica, para que cada peça comunique o que a marca precisa dizer.</p>
-    </div>
-    <div class="svc-grid">
-      <div class="svc rv">
-        <span class="num">01</span>
-        <h3>Branding e identidade visual</h3>
-        <p>Marcas reconhecíveis, consistentes e alinhadas ao posicionamento.</p>
-        <ul><li>Logotipos e identidades visuais</li><li>Manuais de marca</li><li>Papelaria, fachadas e sinalização</li></ul>
-      </div>
-      <div class="svc rv">
-        <span class="num">02</span>
-        <h3>Web design</h3>
-        <p>Presença digital que trabalha a favor do negócio.</p>
-        <ul><li>Sites institucionais</li><li>Landing pages e páginas de captura</li><li>Diagramação e organização de informações</li></ul>
-      </div>
-      <div class="svc rv">
-        <span class="num">03</span>
-        <h3>Marketing digital</h3>
-        <p>Comunicação visual orientada a resultados.</p>
-        <ul><li>Conteúdo para redes sociais</li><li>Criativos para anúncios</li><li>Campanhas e tráfego pago</li></ul>
-      </div>
-    </div>
+    <h1 class="rv">Sites feitos com o mesmo cuidado que você tem com <em>seus clientes.</em></h1>
+    <p class="lead rv">Landing pages e sites institucionais para profissionais, clínicas e escritórios.</p>
+    <a class="btn btn-primary rv js-diag" href="#">Agendar um diagnóstico de posicionamento
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
-<section id="trabalhos">
+<section class="soft" aria-label="Situações comuns">
+  <div class="wrap pains">
+    <article class="pain rv">
+      <h3>Seus clientes te indicam, mas não te encontram no Google.</h3>
+      <dl>
+        <dt>Por que acontece</dt><dd>Sua presença está só no Instagram ou no boca a boca, e quem pesquisa seu nome não encontra nada que confirme a indicação.</dd>
+        <dt>Como resolvemos</dt><dd class="sol">Um site e um perfil no Google preparados para quem procura por você e pela sua região.</dd>
+      </dl>
+    </article>
+    <article class="pain rv">
+      <h3>Seu site não mostra a qualidade do seu trabalho.</h3>
+      <dl>
+        <dt>Por que acontece</dt><dd>Modelos genéricos, textos desatualizados e um visual que não conversa com o atendimento que você oferece.</dd>
+        <dt>Como resolvemos</dt><dd class="sol">Um design sob medida que traduz o seu cuidado, com informações claras e fáceis de encontrar.</dd>
+      </dl>
+    </article>
+    <article class="pain rv">
+      <h3>Você não tem tempo para cuidar disso sozinho.</h3>
+      <dl>
+        <dt>Por que acontece</dt><dd>Aprender ferramentas, escrever textos e resolver detalhes técnicos toma horas que você não tem.</dd>
+        <dt>Como resolvemos</dt><dd class="sol">A gente cuida de tudo, do planejamento à publicação. Você só conversa e aprova.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="solucoes">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow rv">Trabalhos selecionados</div><h2 class="rv">Projetos de marca e comunicação.</h2></div>
-      <p class="rv">Clique em um projeto para ver mais imagens.</p>
-    </div>
-    <div class="work-grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="about" id="sobre">
-  <div class="wrap about-grid">
-    <div class="about-text">
-      <div class="eyebrow rv">Sobre</div>
-      <h2 class="rv">Criatividade com visão estratégica.</h2>
-      <p class="rv">Sou designer gráfico e web designer, estudante de Publicidade e Propaganda. Trabalho com identidade visual, branding e comunicação digital, do briefing à entrega final, e busco contribuir com equipes de marketing, criação e publicidade.</p>
-      <div class="facts rv">
-        <div><b>Publicidade</b>em formação</div>
-        <div><b>Branding</b>e estratégia de marca</div>
-        <div><b>CNH AB</b>veículo próprio</div>
+    <div class="eyebrow rv">O que fazemos</div>
+    <h2 class="rv">Duas formas de cuidar da sua presença.</h2>
+    <div class="sol-grid">
+      <div class="sol-card rv">
+        <h3>Landing page</h3>
+        <p>Uma página focada em um serviço, tratamento ou especialidade, feita para levar a pessoa até a conversa com você.</p>
+        <ul>
+          <li>Ideal para divulgar um serviço específico ou campanhas</li>
+          <li>Texto que explica com clareza e responde dúvidas</li>
+          <li>Contato direto pelo WhatsApp</li>
+          <li>Rápida no celular e preparada para o Google</li>
+        </ul>
+        <p class="note">Também disponível na versão Premium, com animações e acabamento refinado.</p>
+      </div>
+      <div class="sol-card rv">
+        <h3>Site institucional</h3>
+        <p>O endereço completo da sua clínica, consultório ou escritório na internet, com tudo o que seu cliente precisa saber antes de escolher você.</p>
+        <ul>
+          <li>Apresentação, equipe, estrutura e especialidades</li>
+          <li>Páginas para cada serviço ou área de atuação</li>
+          <li>Comunicação dentro das regras da sua profissão</li>
+          <li>Preparado para busca local no Google</li>
+        </ul>
+        <p class="note">Também disponível na versão Premium, com animações e acabamento refinado.</p>
       </div>
     </div>
-    <ul class="xp">
-      <li class="rv"><h4>Freelancer</h4><p>Identidade visual, brand design, sites, páginas de captura e gestão de tráfego.</p></li>
-      <li class="rv"><h4>Dunas Gráfica &amp; Comunicação Visual</h4><p>Projetos de fachadas e sinalização, site institucional, redes sociais e anúncios. Apresentação de projetos e atendimento.</p></li>
-      <li class="rv"><h4>Plotagem Max</h4><p>Placas e sinalização para engenharia civil e arquitetura. Finalização de projetos gráficos.</p></li>
-      <li class="rv"><h4>PP Mídia</h4><p>Criação para outdoors, veículos, banners e papelaria, com gestão da produção.</p></li>
-    </ul>
   </div>
 </section>
 
-<section class="contact" id="contato">
+<section class="soft" id="para-quem">
   <div class="wrap">
-    <div class="eyebrow rv">Contato</div>
-    <h2 class="rv">Vamos conversar sobre o seu próximo projeto?</h2>
-    <p class="rv">Disponível para vagas, parcerias e projetos freelance.</p>
-    <div class="contact-links">
-      <a class="c-link rv" href="mailto:flavioferreira.e@gmail.com">
-        <div><small>E-mail</small><b>flavioferreira.e@gmail.com</b></div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-      </a>
-      <a class="c-link rv" href="https://wa.me/5598984665027?text=Ol%C3%A1%2C%20Fl%C3%A1vio!%20Vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">
-        <div><small>WhatsApp</small><b>(98) 98466-5027</b></div>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>
-      </a>
+    <div class="eyebrow rv">Para quem</div>
+    <h2 class="rv">Para quem cuida de pessoas.</h2>
+    <div class="who-grid">
+      <div class="who rv"><h3>Clínicas odontológicas</h3><p>Tratamentos explicados com clareza para o paciente decidir com segurança.</p></div>
+      <div class="who rv"><h3>Escritórios de advocacia</h3><p>Presença sóbria e informativa, dentro do que a OAB permite.</p></div>
+      <div class="who rv"><h3>Psicólogos e terapeutas</h3><p>Um primeiro contato acolhedor, que respeita o momento de quem procura ajuda.</p></div>
+      <div class="who rv"><h3>Nutricionistas</h3><p>Sua forma de atender mostrada com leveza e credibilidade.</p></div>
+      <div class="who rv"><h3>Clínicas de saúde</h3><p>Estrutura, equipe e especialidades organizadas em um só lugar.</p></div>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 Flávio Ferreira · Designer Gráfico e Web Designer</span><a href="#top">Voltar ao topo ↑</a></div></footer>
+<section id="metodo">
+  <div class="wrap">
+    <div class="eyebrow rv">Como trabalhamos</div>
+    <h2 class="rv">Um caminho claro, do primeiro contato ao site no ar.</h2>
+    <ol class="steps">
+      <li class="rv"><span class="num">01</span><h3>Conversa</h3><p>Entendemos seu trabalho, seu público e o que você quer alcançar.</p></li>
+      <li class="rv"><span class="num">02</span><h3>Planejamento</h3><p>Definimos as páginas, os textos e o caminho que o visitante vai percorrer.</p></li>
+      <li class="rv"><span class="num">03</span><h3>Design</h3><p>Criamos o visual a partir da sua identidade e das referências aprovadas.</p></li>
+      <li class="rv"><span class="num">04</span><h3>Ajustes</h3><p>Você revisa tudo com calma e pedimos sua aprovação antes de seguir.</p></li>
+      <li class="rv"><span class="num">05</span><h3>Site no ar</h3><p>Publicamos, testamos e mostramos como acompanhar o seu site.</p></li>
+    </ol>
+    <div class="steps-foot rv">
+      <p>Você aprova cada etapa antes de seguirmos.</p>
+      <a class="btn btn-primary js-diag" href="#">Agendar um diagnóstico de posicionamento</a>
+    </div>
+  </div>
+</section>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true">
-  <div class="lb-top"><div><h3 id="lbTitle"></h3><p id="lbTag"></p></div><button class="lb-x" id="lbX" aria-label="Fechar">×</button></div>
-  <div class="lb-body" id="lbBody"></div>
-</div>
+<section class="soft">
+  <div class="wrap">
+    <div class="eyebrow rv">Nosso compromisso</div>
+    <h2 class="rv">O que você pode esperar da gente.</h2>
+    <div class="commit-grid">
+      <div class="commit rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg></div>
+        <h3>Escuta antes de criar</h3>
+        <p>Nenhum layout começa antes de entendermos o seu trabalho e as pessoas que você atende.</p>
+      </div>
+      <div class="commit rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Respeito às regras da sua profissão</h3>
+        <p>Comunicação feita com responsabilidade, dentro das normas do seu conselho de classe.</p>
+      </div>
+      <div class="commit rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></div>
+        <h3>Acompanhamento depois da entrega</h3>
+        <p>Você não fica sozinho com o site. Seguimos por perto para tirar dúvidas e orientar os próximos passos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="estudio">
+  <div class="wrap studio-grid">
+    <div class="studio-photo rv"><img src="img/flavio.jpg" alt="Flávio Ferreira, designer e fundador do Kerning Studio"></div>
+    <div class="studio-text">
+      <div class="eyebrow rv">O estúdio</div>
+      <h2 class="rv">Quem cuida do seu site.</h2>
+      <p class="rv">O Kerning Studio nasceu para ajudar profissionais que fazem um ótimo trabalho a serem encontrados e escolhidos com confiança. Cada projeto é acompanhado de perto, do primeiro contato à publicação.</p>
+      <div class="kerning rv">
+        <small>Por que Kerning</small>
+        <p>Kerning é o ajuste do espaço entre as letras. Um detalhe que quase ninguém percebe, mas que todo mundo sente quando está certo. É com esse cuidado que trabalhamos.</p>
+      </div>
+      <div class="sign rv"><b>Flávio Ferreira</b><span>Designer e fundador</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="duvidas">
+  <div class="wrap">
+    <div class="eyebrow rv">Perguntas frequentes</div>
+    <h2 class="rv">Dúvidas comuns antes de começar.</h2>
+    <div class="faq rv">
+      <details><summary>O que é o diagnóstico de posicionamento?</summary><p>É uma conversa de cerca de 30 minutos, sem compromisso. Olhamos juntos o seu site, o seu perfil no Google e as suas redes, e mostramos os principais pontos que podem melhorar a forma como você é encontrado e percebido.</p></details>
+      <details><summary>Quanto tempo leva para o site ficar pronto?</summary><p>Depende do tamanho do projeto. O prazo é definido no planejamento, antes de começarmos, e você recebe as datas de cada etapa.</p></details>
+      <details><summary>O que eu preciso enviar?</summary><p>Basicamente informações sobre o seu trabalho, fotos e sua identidade visual, se já tiver. Se faltar algo, orientamos você e ajudamos a organizar os textos.</p></details>
+      <details><summary>Vou conseguir atualizar o site depois?</summary><p>Sim. Combinamos no início como as atualizações vão funcionar e, na entrega, mostramos como acompanhar o seu site.</p></details>
+      <details><summary>Domínio e hospedagem estão incluídos?</summary><p>Orientamos a contratação do domínio e da hospedagem e cuidamos da configuração. O domínio fica registrado no seu nome.</p></details>
+      <details><summary>O site respeita as regras do meu conselho profissional?</summary><p>Sim. Os textos e imagens são pensados de acordo com as normas de publicidade da sua profissão, como as do CFO, da OAB, do CFP e do CFN.</p></details>
+      <details><summary>Como funciona o pagamento?</summary><p>As condições são apresentadas na proposta, depois do diagnóstico, de acordo com o escopo do seu projeto.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contato">
+  <div class="wrap">
+    <div class="eyebrow rv">Vamos começar</div>
+    <h2 class="rv">Vamos conversar sobre o seu site?</h2>
+    <p class="rv">Em uma conversa sem compromisso, olhamos sua presença atual e mostramos o que pode melhorar.</p>
+    <div class="row rv">
+      <a class="btn btn-light js-diag" href="#">Agendar um diagnóstico de posicionamento
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="alt" href="mailto:flavioferreira.e@gmail.com">ou escreva para flavioferreira.e@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#top" class="logo">kerning studio<span>.</span></a><p>Sites feitos com o mesmo cuidado que você tem com seus clientes.</p></div>
+      <div><h4>Navegação</h4><ul><li><a href="#solucoes">Soluções</a></li><li><a href="#para-quem">Para quem</a></li><li><a href="#metodo">Como trabalhamos</a></li><li><a href="#estudio">O estúdio</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a class="js-wa" href="#">WhatsApp (98) 98466-5027</a></li><li><a href="mailto:flavioferreira.e@gmail.com">flavioferreira.e@gmail.com</a></li></ul></div>
+    </div>
+    <div class="copy">© 2026 Kerning Studio · Flávio Ferreira</div>
+  </div>
+</footer>
+
+<a class="wa js-wa" href="#" aria-label="Conversar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>
+</a>
 
 <script>
-const P=[
- {t:'Frigosousa',g:'Identidade visual · Frigorífico',w:1,i:['frigo-1','frigo-2','frigo-5','frigo-3','frigo-4']},
- {t:'Lukay',g:'Identidade visual · Assistência técnica',i:['lukay-1','lukay-2','lukay-3']},
- {t:'Lara Feitoza Aragão',g:'Logotipo · Nutrição',i:['lara-1','lara-2','lara-3']},
- {t:'Cristal',g:'Logotipo · Higiene e limpeza',w:1,i:['cristal-1','cristal-2','cristal-3']}
-];
-const grid=document.getElementById('grid');
-P.forEach((p,k)=>{
-  const b=document.createElement('button');
-  b.className='card rv'+(p.w?' wide':'');
-  b.innerHTML=`<div class="thumb"><img loading="lazy" src="img/${p.i[0]}.jpg" alt="${p.t}"></div>
-  <div class="meta"><div><h3>${p.t}</h3><span class="more">Ver projeto →</span></div><span class="tag">${p.g}</span></div>`;
-  b.onclick=()=>openLb(k);grid.appendChild(b);
-});
-const lb=document.getElementById('lb');
-function openLb(k){const p=P[k];
-  document.getElementById('lbTitle').textContent=p.t;
-  document.getElementById('lbTag').textContent=p.g;
-  document.getElementById('lbBody').innerHTML=p.i.map(s=>`<img src="img/${s}.jpg" alt="${p.t}">`).join('');
-  lb.classList.add('open');lb.querySelector('.lb-body').scrollTop=0;document.body.style.overflow='hidden';}
-function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('lbX').onclick=closeLb;
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbBody')closeLb()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+const PHONE='5598984665027';
+const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('.js-diag').forEach(a=>{a.href=wa('Olá! Gostaria de agendar um diagnóstico de posicionamento com o Kerning Studio.');a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('.js-wa').forEach(a=>{a.href=wa('Olá! Vim pelo site do Kerning Studio.');a.target='_blank';a.rel='noopener'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const hd=document.querySelector('header');
-addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10));
+addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
 </script>
 </body>
 </html>
