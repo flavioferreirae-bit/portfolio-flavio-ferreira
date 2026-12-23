@@ -365,6 +365,13 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   .sx-mais{opacity:1;transform:none;max-height:none}
   .sol-premium{flex-direction:column;align-items:flex-start;padding:28px 24px}
 }
+/* O que fazemos: mais compacto e altura fixa (sem saltos ao trocar) */
+#solucoes{padding:80px 0 88px}
+#solucoes h2{max-width:none}
+#solucoes .sol-exp{margin-top:40px}
+#solucoes .sx{padding:34px 38px 30px}
+#solucoes .sx-n{margin-bottom:20px}
+.sol-exp.medindo .sx,.sol-exp.medindo .sx-mais{transition:none!important}
 </style>
 </head>
 <body>
@@ -680,7 +687,10 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
   sel(0);
 })();
 /* O que fazemos: o cartão sob o mouse expande */
-(()=>{const cs=[...document.querySelectorAll('.sx')];const on=c=>cs.forEach(x=>x.classList.toggle('on',x===c));
+(()=>{const box=document.querySelector('.sol-exp'),cs=[...document.querySelectorAll('.sx')];const on=c=>cs.forEach(x=>x.classList.toggle('on',x===c));
+  const fixar=()=>{if(!box)return;box.style.height='';if(innerWidth<=860)return;const atual=cs.find(c=>c.classList.contains('on'));box.classList.add('medindo');let h=0;
+    cs.forEach(c=>{on(c);h=Math.max(h,box.offsetHeight)});on(atual);void box.offsetHeight;box.classList.remove('medindo');box.style.height=h+'px'};
+  fixar();addEventListener('resize',fixar);if(document.fonts)document.fonts.ready.then(fixar);addEventListener('load',fixar);
   cs.forEach(c=>{c.addEventListener('mouseenter',()=>on(c));c.addEventListener('focus',()=>on(c));c.addEventListener('click',()=>on(c))});
   document.querySelectorAll('.js-premium').forEach(a=>{a.href=wa('Olá! Gostaria de saber mais sobre a versão Premium do Kerning Studio.');a.target='_blank';a.rel='noopener'});
 })();
