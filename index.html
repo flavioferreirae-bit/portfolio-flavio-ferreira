@@ -15,7 +15,7 @@
 <style>
 :root{
   --blue:#00008A; --blue-2:#1a1aa8; --blue-soft:#E8E8F6;
-  --off:#F7F6F2; --soft:#EFEDE7; --paper:#FFFFFF;
+  --off:#F7F6F2; --soft:#EFEDE7; --paper:#F8F8FF;
   --ink:#0E0E10; --gray:#5F5F66; --line:#E2E0DA;
   --r:14px; --max:1140px;
 }
@@ -34,7 +34,7 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;font-weight:600;letter-spaci
 .btn svg{width:18px;height:18px;flex:none}
 .btn-primary{background:var(--blue);color:#fff}
 .btn-primary:hover{background:var(--blue-2);transform:translateY(-2px)}
-.btn-light{background:#fff;color:var(--ink)}
+.btn-light{background:#F8F8FF;color:var(--ink)}
 .btn-light:hover{transform:translateY(-2px)}
 
 header{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -63,7 +63,7 @@ header .nav{max-width:none;padding:0 clamp(20px,5vw,72px)}
 .hero .rotulo{display:block;font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#9fb4ff}
 .hero h1{font-family:'Sora',system-ui,sans-serif;font-weight:300;font-size:clamp(40px,4.4vw,68px);line-height:1.06;letter-spacing:-.035em;color:#fff;margin:.5em 0 .5em;text-wrap:balance}
 .hero .apoio{color:rgba(255,255,255,.8);max-width:460px;font-size:17px;line-height:1.75;margin-bottom:40px}
-.hero .botao{display:inline-flex;align-items:center;gap:12px;font:500 15px/1.3 'Manrope',system-ui,sans-serif;letter-spacing:.02em;background:#fff;color:#032577;border-radius:999px;padding:18px 30px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+.hero .botao{display:inline-flex;align-items:center;gap:12px;font:500 15px/1.3 'Manrope',system-ui,sans-serif;letter-spacing:.02em;background:#F8F8FF;color:#032577;border-radius:999px;padding:18px 30px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.2,.7,.1,1)}
 .hero .botao:hover{transform:translateY(-2px)}
 .hero .botao svg{width:18px;height:18px;flex:none}
 @keyframes hero-entra{from{opacity:0;transform:translate3d(40px,0,0) scale(1.08)}}
@@ -209,7 +209,7 @@ footer{background:var(--off);font-size:14px;color:var(--gray);padding:48px 0 36p
 header.sobre-azul .nav .btn{background:var(--green);border:0;color:var(--ink)}
 .azul{background:var(--azul-sec);color:#fff}
 .azul h2{color:#fff}
-.azul .sol-card{color:var(--ink)}
+.azul .sol-card,.azul .commit{color:var(--ink)}
 .azul .eyebrow{color:var(--green)}
 .azul .steps{border-color:rgba(255,255,255,.18)}
 .azul .steps li + li,.azul .steps li{border-color:rgba(255,255,255,.18)}
@@ -274,7 +274,7 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 /* Para quem: fundo escuro, logo após a abertura */
 .escuro{background:#0E0E10;color:#fff}
 .escuro h2{color:#fff}
-.escuro .who{background:#fff;border-color:#fff;color:var(--ink)}
+.escuro .who{background:#F8F8FF;border-color:#F8F8FF;color:var(--ink)}
 /* FAQ sobre azul */
 .azul .acc-item,.azul .acc-item:first-child{border-color:rgba(255,255,255,.2)}
 .azul .acc-q{color:#fff}
@@ -310,7 +310,7 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 .escuro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--lx,50%) var(--ly,50%),rgba(124,252,0,.22),rgba(124,252,0,.07) 40%,transparent 70%);opacity:0;transition:opacity .8s var(--ease)}
 .escuro.lanterna::before{opacity:1}
 /* Dores: bloco off-white compacto, destaque azul que desliza + trilho de progresso */
-.dores{background:#F8F9FA;border-radius:22px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px}
+.dores{background:#F8F8FF;border-radius:22px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px}
 .dores-menu{position:relative;display:flex;flex-direction:column}
 .dores-realce{position:absolute;left:0;right:0;top:0;height:calc(100% / 3);background:#02267a;border-radius:16px;transition:transform .6s var(--ease);pointer-events:none}
 .dor{position:relative;z-index:1;flex:1 1 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:26px 28px;border:0;background:none;color:#0E0E10;text-align:left;cursor:pointer;font:500 17px/1.4 'Poppins',system-ui,sans-serif;transition:color .4s var(--ease)}
@@ -341,6 +341,30 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   .dor-r-n{font-size:30px;margin-bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){.dores.tocando .dor[aria-selected="true"] .dor-trilho i{animation:none;transform:scaleX(1)}}
+/* O que fazemos: cartões que expandem + faixa Premium */
+.sol-exp{display:flex;gap:16px;margin-top:56px}
+.sx{flex:1 1 0;min-width:0;background:var(--paper);color:var(--ink);border-radius:24px;padding:40px 40px 36px;cursor:pointer;outline:none;transition:flex-grow .7s var(--ease),background .45s var(--ease)}
+.sx.on{flex-grow:1.8;background:var(--green)}
+.sx:focus-visible{box-shadow:0 0 0 3px #fff}
+.sx-n{display:block;font:300 34px/1 'Sora',system-ui,sans-serif;color:var(--blue);margin-bottom:28px}
+.sx h3{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.sx > p{color:var(--gray);margin-top:10px;max-width:520px;transition:color .4s}
+.sx.on > p{color:var(--ink)}
+.sx-mais{list-style:none;margin:22px 0 0;padding:0;font-size:15px;max-height:0;overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .35s var(--ease),transform .5s var(--ease),max-height .6s var(--ease)}
+.sx.on .sx-mais{max-height:320px;opacity:1;transform:none;transition:opacity .5s var(--ease) .25s,transform .6s var(--ease) .25s}
+.sx-mais li{display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(14,14,16,.12)}
+.sx-mais li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);margin-top:10px;flex:none}
+.sol-premium{margin-top:16px;background:#0E0E10;color:#fff;border-radius:24px;padding:30px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.sol-premium h3{font-size:22px;font-weight:600}
+.sol-premium p{color:rgba(255,255,255,.75);margin-top:6px;max-width:560px;font-size:15px}
+.sol-premium .btn{flex:none}
+@media (max-width:860px){
+  .sol-exp{flex-direction:column;min-height:0}
+  .sx,.sx.on{flex:none;background:var(--paper);padding:30px 24px}
+  .sx.on > p{color:var(--gray)}
+  .sx-mais{opacity:1;transform:none;max-height:none}
+  .sol-premium{flex-direction:column;align-items:flex-start;padding:28px 24px}
+}
 </style>
 </head>
 <body>
@@ -432,29 +456,37 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   <div class="wrap">
     <div class="eyebrow rv">O que fazemos</div>
     <h2 class="rv">Duas formas de cuidar da <em class="verde">sua presença.</em></h2>
-    <div class="sol-grid">
-      <div class="sol-card rv">
+    <div class="sol-exp">
+      <article class="sx on rv" tabindex="0">
+        <span class="sx-n">01</span>
         <h3>Landing page</h3>
         <p>Uma página focada em um serviço, tratamento ou especialidade, feita para levar a pessoa até a conversa com você.</p>
-        <ul>
+        <ul class="sx-mais">
           <li>Ideal para divulgar um serviço específico ou campanhas</li>
           <li>Texto que explica com clareza e responde dúvidas</li>
           <li>Contato direto pelo WhatsApp</li>
           <li>Rápida no celular e preparada para o Google</li>
         </ul>
-        <p class="note">Também disponível na versão Premium, com animações e acabamento refinado.</p>
-      </div>
-      <div class="sol-card rv">
+      </article>
+      <article class="sx rv" tabindex="0">
+        <span class="sx-n">02</span>
         <h3>Site institucional</h3>
-        <p>O endereço completo da sua clínica, consultório ou escritório na internet, com tudo o que seu cliente precisa saber antes de escolher você.</p>
-        <ul>
+        <p>O endereço completo da sua clínica, consultório ou escritório, com tudo o que seu cliente precisa saber antes de escolher você.</p>
+        <ul class="sx-mais">
           <li>Apresentação, equipe, estrutura e especialidades</li>
           <li>Páginas para cada serviço ou área de atuação</li>
           <li>Comunicação dentro das regras da sua profissão</li>
           <li>Preparado para busca local no Google</li>
         </ul>
-        <p class="note">Também disponível na versão Premium, com animações e acabamento refinado.</p>
+      </article>
+    </div>
+    <div class="sol-premium rv">
+      <div>
+        <h3>Versão <span class="verde">Premium</span></h3>
+        <p>Animações, interações e acabamento refinado, disponível para a landing page e para o site institucional.</p>
       </div>
+      <a class="btn btn-primary js-premium" href="#">Quero a versão Premium
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -646,6 +678,11 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
     t.querySelector('.dor-trilho i').addEventListener('animationend',()=>{if(i===cur)sel((cur+1)%tabs.length)})});
   if(!reduzirMov){new IntersectionObserver(es=>es.forEach(e=>box.classList.toggle('tocando',e.isIntersecting)),{threshold:.4}).observe(box)}
   sel(0);
+})();
+/* O que fazemos: o cartão sob o mouse expande */
+(()=>{const cs=[...document.querySelectorAll('.sx')];const on=c=>cs.forEach(x=>x.classList.toggle('on',x===c));
+  cs.forEach(c=>{c.addEventListener('mouseenter',()=>on(c));c.addEventListener('focus',()=>on(c));c.addEventListener('click',()=>on(c))});
+  document.querySelectorAll('.js-premium').forEach(a=>{a.href=wa('Olá! Gostaria de saber mais sobre a versão Premium do Kerning Studio.');a.target='_blank';a.rel='noopener'});
 })();
 </script>
 </body>
