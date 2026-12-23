@@ -303,6 +303,10 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 .mq{background:#02267a;border:0;padding:26px 0;-webkit-mask-image:none;mask-image:none}
 .mq ul{color:#fff;font-weight:400}
 .mq li::after{background:var(--green)}
+/* Lanterna verde que segue o mouse na área escura */
+.escuro{position:relative;isolation:isolate;overflow:hidden}
+.escuro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--lx,50%) var(--ly,50%),rgba(124,252,0,.22),rgba(124,252,0,.07) 40%,transparent 70%);opacity:0;transition:opacity .8s var(--ease)}
+.escuro.lanterna::before{opacity:1}
 </style>
 </head>
 <body>
@@ -493,7 +497,7 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   </div>
 </section>
 
-<section class="final" id="contato">
+<section class="final escuro" id="contato">
   <div class="wrap">
     <div class="eyebrow rv">Vamos começar</div>
     <h2 class="rv">Vamos conversar sobre <em class="verde">o seu site?</em></h2>
@@ -585,6 +589,17 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 /* Brilho que segue o mouse nos cartões de "Para quem" */
 if(matchMedia('(hover: hover) and (pointer: fine)').matches){
   document.querySelectorAll('.who').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+}
+/* Lanterna: luz verde suave acompanha o cursor, com leve atraso */
+if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.querySelectorAll('.escuro').forEach(sec=>{
+    let tx=0,ty=0,cx=0,cy=0,ativo=false,rodando=false;
+    const passo=()=>{const k=reduzirMov?1:.12;cx+=(tx-cx)*k;cy+=(ty-cy)*k;sec.style.setProperty('--lx',cx.toFixed(1)+'px');sec.style.setProperty('--ly',cy.toFixed(1)+'px');
+      rodando=ativo&&(Math.abs(tx-cx)>.3||Math.abs(ty-cy)>.3);if(rodando)requestAnimationFrame(passo)};
+    sec.addEventListener('pointerenter',e=>{const r=sec.getBoundingClientRect();cx=tx=e.clientX-r.left;cy=ty=e.clientY-r.top;ativo=true;sec.classList.add('lanterna');passo()});
+    sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!rodando){rodando=true;requestAnimationFrame(passo)}});
+    sec.addEventListener('pointerleave',()=>{ativo=false;sec.classList.remove('lanterna')});
+  });
 }
 </script>
 </body>
