@@ -375,6 +375,10 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 /* Compromissos: sem ícones, título com marcador verde */
 .commit h3{margin:0 0 12px;line-height:1.45}
 .commit .marca-verde{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Compromissos: barra verde na base que se estende no hover */
+.commit{position:relative;overflow:hidden;padding-bottom:44px}
+.commit::after{content:"";position:absolute;left:28px;bottom:22px;width:48px;height:5px;border-radius:5px;background:var(--green);transition:width .7s var(--ease)}
+.commit:hover::after,.commit:focus-within::after{width:calc(100% - 56px)}
 </style>
 </head>
 <body>
@@ -525,15 +529,15 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
     <h2 class="rv">O que você pode <em class="verde">esperar da gente.</em></h2>
     <div class="commit-grid">
       <div class="commit rv">
-        <h3><span class="marca-verde">Escuta antes de criar</span></h3>
+        <h3><span class="marca-verde">Escuta</span> antes de criar</h3>
         <p>Nenhum layout começa antes de entendermos o seu trabalho e as pessoas que você atende.</p>
       </div>
       <div class="commit rv">
-        <h3><span class="marca-verde">Respeito às regras da sua profissão</span></h3>
+        <h3><span class="marca-verde">Respeito</span> às regras da sua profissão</h3>
         <p>Comunicação feita com responsabilidade, dentro das normas do seu conselho de classe.</p>
       </div>
       <div class="commit rv">
-        <h3><span class="marca-verde">Acompanhamento depois da entrega</span></h3>
+        <h3><span class="marca-verde">Acompanhamento</span> depois da entrega</h3>
         <p>Você não fica sozinho com o site. Seguimos por perto para tirar dúvidas e orientar os próximos passos.</p>
       </div>
     </div>
