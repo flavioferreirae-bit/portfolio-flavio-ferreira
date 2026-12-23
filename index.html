@@ -259,6 +259,18 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 @keyframes mq{to{transform:translateX(-50%)}}
 .pain,.sol-card,.who,.commit{will-change:transform}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.progresso{display:none}.btn-primary::after,.hero .botao::after{display:none}.rv{transition-delay:0s}}
+/* Dores: cartões azuis, viram verdes no hover; textos acompanham */
+.pain{background:#02267a;border:0;color:#fff;transition:background .45s var(--ease),transform .5s var(--ease),box-shadow .5s}
+.pain-n{display:block;font:500 30px/1 'Sora',system-ui,sans-serif;letter-spacing:-.02em;color:var(--green);margin-bottom:22px;transition:color .45s var(--ease)}
+.pain h3{color:#fff;transition:color .45s var(--ease)}
+.pain dt{color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.08em;font-size:11px;transition:color .45s var(--ease)}
+.pain dd{color:#fff;transition:color .45s var(--ease)}
+.pain dd.sol{color:var(--green);font-weight:500}
+.pain:hover,.pain:focus-within{background:var(--green);transform:translateY(-6px);box-shadow:0 24px 44px -24px rgba(2,38,122,.55)}
+.pain:hover .pain-n,.pain:focus-within .pain-n{color:#02267a}
+.pain:hover h3,.pain:hover dd,.pain:focus-within h3,.pain:focus-within dd{color:#0E0E10}
+.pain:hover dt,.pain:focus-within dt{color:rgba(14,14,16,.72)}
+.pain:hover dd.sol,.pain:focus-within dd.sol{color:#02267a}
 </style>
 </head>
 <body>
@@ -306,6 +318,7 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 <section aria-label="Situações comuns">
   <div class="wrap pains">
     <article class="pain rv">
+      <span class="pain-n">01</span>
       <h3>Seus clientes te indicam, mas não te encontram no Google.</h3>
       <dl>
         <dt>Por que acontece</dt><dd>Sua presença está só no Instagram ou no boca a boca, e quem pesquisa seu nome não encontra nada que confirme a indicação.</dd>
@@ -313,6 +326,7 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
       </dl>
     </article>
     <article class="pain rv">
+      <span class="pain-n">02</span>
       <h3>Seu site não mostra a qualidade do seu trabalho.</h3>
       <dl>
         <dt>Por que acontece</dt><dd>Modelos genéricos, textos desatualizados e um visual que não conversa com o atendimento que você oferece.</dd>
@@ -320,6 +334,7 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
       </dl>
     </article>
     <article class="pain rv">
+      <span class="pain-n">03</span>
       <h3>Você não tem tempo para cuidar disso sozinho.</h3>
       <dl>
         <dt>Por que acontece</dt><dd>Aprender ferramentas, escrever textos e resolver detalhes técnicos toma horas que você não tem.</dd>
