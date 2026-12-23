@@ -136,13 +136,19 @@ header .nav{max-width:none;padding:0 clamp(20px,5vw,72px)}
 .sign span{color:var(--gray);font-size:14px}
 
 .faq{max-width:820px;margin-top:48px}
-.faq details{border-top:1px solid #D9D6CF}
-.faq details:last-child{border-bottom:1px solid #D9D6CF}
-.faq summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;font-weight:500;font-size:17px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--blue);transition:transform .2s}
-.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-.faq details p{padding:0 44px 26px 0;color:var(--gray);font-size:15px}
+.acc-item{border-bottom:1px solid #D9D6CF}
+.acc-item:first-child{border-top:1px solid #D9D6CF}
+.acc-q{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px 24px 0;border:0;background:none;color:var(--ink);font:500 17px/1.4 'Poppins',system-ui,sans-serif;text-align:left;cursor:pointer;transition:color .3s}
+.acc-q:hover{color:var(--blue)}
+.acc-i{position:relative;flex:none;width:14px;height:14px}
+.acc-i::before,.acc-i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--blue);transition:transform var(--dur) var(--ease)}
+.acc-i::after{transform:rotate(90deg)}
+.acc-q[aria-expanded="true"] .acc-i::after{transform:rotate(0)}
+.acc-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur) var(--ease)}
+.acc-a>div{overflow:hidden}
+.acc-a p{margin:0;padding:0 44px 26px 0;color:var(--gray);font-size:15px;opacity:0;transform:translateY(-6px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.acc-q[aria-expanded="true"]+.acc-a{grid-template-rows:1fr}
+.acc-q[aria-expanded="true"]+.acc-a p{opacity:1;transform:none}
 
 .final{background:var(--ink);color:#fff;padding:120px 0}
 .final .eyebrow{color:#A9A9F5}
@@ -220,9 +226,44 @@ header.sobre-azul .nav .btn{background:var(--green);border:0;color:var(--ink)}
 .final .eyebrow{color:var(--green)}
 .pain dd.sol{color:var(--blue)}
 @media (max-width:1000px){.azul .steps li,.azul .steps li + li{border-top-color:rgba(255,255,255,.18)}}
+/* ── Interações (Biblioteca de animações) ── */
+:root{--dur:.6s;--ease:cubic-bezier(.22,1,.36,1)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+header.sobre-azul.scrolled{background:rgba(2,38,122,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.progresso{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:var(--green);transform-origin:left;transform:scaleX(0);pointer-events:none}
+header{transition:background .4s var(--ease),border-color .4s,backdrop-filter .4s}
+.nav{transition:height .5s var(--ease)}
+header.scrolled:not(.sobre-azul) .nav{height:62px}
+.nav ul a{position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--green);transform:scaleX(0);transform-origin:right;transition:transform var(--dur) var(--ease)}
+.nav ul a:hover::after,.nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.btn-primary,.hero .botao{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after,.hero .botao::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);transition:left .8s var(--ease);pointer-events:none}
+.btn-primary:hover::after,.btn-primary:focus-visible::after,.hero .botao:hover::after,.hero .botao:focus-visible::after{left:130%}
+.btn-primary:hover{transform:translateY(-2px)}
+.hero .botao{transition:transform .35s var(--ease),background .3s}
+.hero .botao:hover{transform:none}
+.hero .botao svg,.btn svg{transition:transform var(--dur) var(--ease)}
+.hero .botao:hover svg,.btn:hover svg{transform:translateX(4px)}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+.hero-imagem img{transform:translate3d(calc(var(--mx)*14px),calc(var(--my)*10px + var(--sy,0px)),0) rotateY(calc(var(--mx)*3deg)) rotateX(calc(var(--my)*-2deg)) scale(1.04)}
+.hero-texto{opacity:var(--fade,1)}
+.mq{overflow:hidden;background:var(--off);border-bottom:1px solid var(--line);padding:22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq ul{display:flex;gap:56px;margin:0;padding:0 56px 0 0;list-style:none;font:300 22px/1 'Sora',system-ui,sans-serif;color:var(--gray);white-space:nowrap}
+.mq li{display:flex;align-items:center;gap:56px}
+.mq li::after{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pain,.sol-card,.who,.commit{will-change:transform}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.progresso{display:none}.btn-primary::after,.hero .botao::after{display:none}.rv{transition-delay:0s}}
 </style>
 </head>
 <body>
+
+<div class="progresso" aria-hidden="true"></div>
 
 <header id="top">
   <div class="wrap nav">
@@ -250,10 +291,17 @@ header.sobre-azul .nav .btn{background:var(--green);border:0;color:var(--ink)}
     <span class="rotulo">Kerning Studio · Criação de sites</span>
     <h1><strong>Sites feitos</strong> com o mesmo cuidado que você tem com <strong class="verde">seus clientes.</strong></h1>
     <p class="apoio">Landing pages e sites institucionais para profissionais, clínicas e escritórios.</p>
-    <a class="botao js-diag" href="#">Agendar um diagnóstico de posicionamento
+    <a class="botao js-diag" href="#" data-magnetic>Agendar um diagnóstico de posicionamento
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
+
+<div class="mq" aria-hidden="true">
+  <div class="mq-track">
+    <ul><li>Clínicas odontológicas</li><li>Escritórios de advocacia</li><li>Psicólogos e terapeutas</li><li>Nutricionistas</li><li>Clínicas de saúde</li><li>Landing pages</li><li>Sites institucionais</li></ul>
+    <ul><li>Clínicas odontológicas</li><li>Escritórios de advocacia</li><li>Psicólogos e terapeutas</li><li>Nutricionistas</li><li>Clínicas de saúde</li><li>Landing pages</li><li>Sites institucionais</li></ul>
+  </div>
+</div>
 
 <section aria-label="Situações comuns">
   <div class="wrap pains">
@@ -388,13 +436,13 @@ header.sobre-azul .nav .btn{background:var(--green);border:0;color:var(--ink)}
     <div class="eyebrow rv">Perguntas frequentes</div>
     <h2 class="rv">Dúvidas comuns antes de começar.</h2>
     <div class="faq rv">
-      <details><summary>O que é o diagnóstico de posicionamento?</summary><p>É uma conversa de cerca de 30 minutos, sem compromisso. Olhamos juntos o seu site, o seu perfil no Google e as suas redes, e mostramos os principais pontos que podem melhorar a forma como você é encontrado e percebido.</p></details>
-      <details><summary>Quanto tempo leva para o site ficar pronto?</summary><p>Depende do tamanho do projeto. O prazo é definido no planejamento, antes de começarmos, e você recebe as datas de cada etapa.</p></details>
-      <details><summary>O que eu preciso enviar?</summary><p>Basicamente informações sobre o seu trabalho, fotos e sua identidade visual, se já tiver. Se faltar algo, orientamos você e ajudamos a organizar os textos.</p></details>
-      <details><summary>Vou conseguir atualizar o site depois?</summary><p>Sim. Combinamos no início como as atualizações vão funcionar e, na entrega, mostramos como acompanhar o seu site.</p></details>
-      <details><summary>Domínio e hospedagem estão incluídos?</summary><p>Orientamos a contratação do domínio e da hospedagem e cuidamos da configuração. O domínio fica registrado no seu nome.</p></details>
-      <details><summary>O site respeita as regras do meu conselho profissional?</summary><p>Sim. Os textos e imagens são pensados de acordo com as normas de publicidade da sua profissão, como as do CFO, da OAB, do CFP e do CFN.</p></details>
-      <details><summary>Como funciona o pagamento?</summary><p>As condições são apresentadas na proposta, depois do diagnóstico, de acordo com o escopo do seu projeto.</p></details>
+      <div class="acc-item"><button class="acc-q" aria-expanded="false">O que é o diagnóstico de posicionamento?<span class="acc-i" aria-hidden="true"></span></button><div class="acc-a"><div><p>É uma conversa de cerca de 30 minutos, sem compromisso. Olhamos juntos o seu site, o seu perfil no Google e as suas redes, e mostramos os principais pontos que podem melhorar a forma como você é encontrado e percebido.</p></div></div></div>
+      <div class="acc-item"><button class="acc-q" aria-expanded="false">Quanto tempo leva para o site ficar pronto?<span class="acc-i" aria-hidden="true"></span></button><div class="acc-a"><div><p>Depende do tamanho do projeto. O prazo é definido no planejamento, antes de começarmos, e você recebe as datas de cada etapa.</p></div></div></div>
+      <div class="acc-item"><button class="acc-q" aria-expanded="false">O que eu preciso enviar?<span class="acc-i" aria-hidden="true"></span></button><div class="acc-a"><div><p>Basicamente informações sobre o seu trabalho, fotos e sua identidade visual, se já tiver. Se faltar algo, orientamos você e ajudamos a organizar os textos.</p></div></div></div>
+      <div class="acc-item"><button class="acc-q" aria-expanded="false">Vou conseguir atualizar o site depois?<span class="acc-i" aria-hidden="true"></span></button><div class="acc-a"><div><p>Sim. Combinamos no início como as atualizações vão funcionar e, na entrega, mostramos como acompanhar o seu site.</p></div></div></div>
+      <div class="acc-item"><button class="acc-q" aria-expanded="false">Domínio e hospedagem estão incluídos?<span class="acc-i" aria-hidden="true"></span></button><div class="acc-a"><div><p>Orientamos a contratação do domínio e da hospedagem e cuidamos da configuração. O domínio fica registrado no seu nome.</p></div></div></div>
+      <div class="acc-item"><button class="acc-q" aria-expanded="false">O site respeita as regras do meu conselho profissional?<span class="acc-i" aria-hidden="true"></span></button><div class="acc-a"><div><p>Sim. Os textos e imagens são pensados de acordo com as normas de publicidade da sua profissão, como as do CFO, da OAB, do CFP e do CFN.</p></div></div></div>
+      <div class="acc-item"><button class="acc-q" aria-expanded="false">Como funciona o pagamento?<span class="acc-i" aria-hidden="true"></span></button><div class="acc-a"><div><p>As condições são apresentadas na proposta, depois do diagnóstico, de acordo com o escopo do seu projeto.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -429,6 +477,7 @@ header.sobre-azul .nav .btn{background:var(--green);border:0;color:var(--ink)}
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>
 </a>
 
+<script src="js/lenis.min.js" defer></script>
 <script>
 const PHONE='5598984665027';
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
@@ -449,6 +498,44 @@ if(!reduzir&&matchMedia('(hover: hover) and (pointer: fine)').matches){
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();ax=((e.clientX-r.left)/r.width)*2-1;ay=((e.clientY-r.top)/r.height)*2-1;mexer()});
   hero.addEventListener('pointerleave',()=>{ax=ay=0;mexer()});
 }
+const reduzirMov=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Sequência: itens irmãos entram um após o outro */
+document.querySelectorAll('.pains,.sol-grid,.who-grid,.steps,.commit-grid').forEach(g=>{[...g.children].forEach((el,i)=>el.style.setProperty('--i',i))});
+/* Acordeão */
+document.querySelectorAll('.acc-q').forEach(q=>q.addEventListener('click',()=>q.setAttribute('aria-expanded',q.getAttribute('aria-expanded')!=='true')));
+/* Botão magnético */
+if(!reduzirMov&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.querySelectorAll('[data-magnetic]').forEach(el=>{
+    el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    el.addEventListener('mouseleave',()=>{el.style.transform=''});
+  });
+}
+/* Rolagem: progresso, parallax leve na abertura */
+const barra=document.querySelector('.progresso');
+const aoRolar=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  barra.style.transform=`scaleX(${max>0?Math.min(scrollY/max,1):0})`;
+  marcarTopo();
+  if(!reduzirMov&&innerWidth>760){const h=hero.offsetHeight,p=Math.min(scrollY/h,1);hero.style.setProperty('--sy',(p*80).toFixed(1)+'px');hero.style.setProperty('--fade',(1-p*.9).toFixed(3))}
+};
+/* Rolagem suave (Lenis) com âncoras compensando o menu */
+let lenis=null;
+addEventListener('load',()=>{
+  if(!reduzirMov&&window.Lenis){
+    lenis=new Lenis({lerp:.09,wheelMultiplier:1,smoothWheel:true});
+    lenis.on('scroll',aoRolar);
+    const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+  }
+});
+addEventListener('scroll',aoRolar,{passive:true});aoRolar();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href');if(id.length<2)return;
+  if(id==='#top'){e.preventDefault();lenis?lenis.scrollTo(0,{duration:1.4}):scrollTo({top:0,behavior:reduzirMov?'auto':'smooth'});return}
+  const alvo=document.querySelector(id);if(!alvo)return;
+  e.preventDefault();
+  if(lenis)lenis.scrollTo(alvo,{offset:-60,duration:1.4});
+  else alvo.scrollIntoView({behavior:reduzirMov?'auto':'smooth'});
+}));
 </script>
 </body>
 </html>
