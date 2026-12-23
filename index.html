@@ -343,6 +343,49 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   .dor-r:last-child{border-bottom:0}
   .dores:hover .dor-r{border-color:var(--green)}
 }
+/* Dores sobre fundo escuro: bordas claras fixas, hover com preenchimento azul */
+.escuro .dores,.escuro .dores:hover,.escuro .dores:focus-within{border-color:#fff}
+.escuro .dor,.escuro .dores:hover .dor,.escuro .dores:focus-within .dor{border-color:#fff;color:#fff;transition:background .45s var(--ease),color .3s}
+.escuro .dores-painel,.escuro .dores:hover .dores-painel,.escuro .dores:focus-within .dores-painel{border-color:#fff}
+.escuro .dor[aria-selected="true"]{background:#02267a;color:#fff}
+.escuro .dor::before{display:none}
+.escuro .dor-tx,.escuro .dor[aria-selected="true"] .dor-tx{background:none}
+.escuro .dor-n{color:rgba(255,255,255,.6)}
+.escuro .dor[aria-selected="true"] .dor-n{color:var(--green)}
+.escuro .dor-seta{color:rgba(255,255,255,.6)}
+.escuro .dor[aria-selected="true"] .dor-seta{color:var(--green)}
+.escuro .dor:focus-visible{outline:2px solid var(--green)}
+.escuro .dor-r-n{color:var(--green)}
+.escuro .dor-r h3{color:#fff}
+.escuro .dor-r dt{color:rgba(255,255,255,.6)}
+.escuro .dor-r dd{color:rgba(255,255,255,.85)}
+.escuro .dor-r dd.sol{color:var(--green)}
+@media (max-width:860px){.escuro .dor-r,.escuro .dores:hover .dor-r{border-color:#fff}}
+.sem-luz::before{display:none}
+/* Dores: quadro e menu brancos sobre o escuro; hover azul com texto branco */
+.escuro .dores{background:#fff}
+.escuro .dores,.escuro .dores:hover,.escuro .dores:focus-within{border-color:#fff}
+.escuro .dor,.escuro .dores:hover .dor,.escuro .dores:focus-within .dor{border-color:#0E0E10;color:#0E0E10}
+.escuro .dores-painel,.escuro .dores:hover .dores-painel,.escuro .dores:focus-within .dores-painel{border-color:#0E0E10}
+.escuro .dor[aria-selected="true"]{background:#02267a;color:#fff}
+.escuro .dor-n,.escuro .dor-seta{color:var(--gray)}
+.escuro .dor[aria-selected="true"] .dor-n,.escuro .dor[aria-selected="true"] .dor-seta{color:var(--green)}
+.escuro .dor:focus-visible{outline:2px solid var(--blue)}
+.escuro .dor-r-n{color:var(--blue)}
+.escuro .dor-r h3{color:#0E0E10}
+.escuro .dor-r dt{color:var(--gray)}
+.escuro .dor-r dd{color:#0E0E10}
+.escuro .dor-r dd.sol{color:var(--blue)}
+@media (max-width:860px){.escuro .dor-r,.escuro .dores:hover .dor-r{border-color:#0E0E10}}
+.escuro .dores .dor[aria-selected="true"],.escuro .dores:hover .dor[aria-selected="true"],.escuro .dores:focus-within .dor[aria-selected="true"]{background:#02267a;color:#fff}
+/* Painel da resposta também em azul, acompanhando o item selecionado */
+.escuro .dores-painel{background:#02267a}
+.escuro .dor-r-n{color:var(--green)}
+.escuro .dor-r h3{color:#fff}
+.escuro .dor-r dt{color:rgba(255,255,255,.7)}
+.escuro .dor-r dd{color:rgba(255,255,255,.9)}
+.escuro .dor-r dd.sol{color:var(--green)}
+@media (max-width:860px){.escuro .dor-r,.escuro .dores:hover .dor-r{border-color:rgba(255,255,255,.25)}}
 </style>
 </head>
 <body>
@@ -400,7 +443,7 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   </div>
 </div>
 
-<section aria-label="Situações comuns">
+<section class="escuro sem-luz" aria-label="Situações comuns">
   <div class="wrap">
     <div class="dores rv">
       <div class="dores-menu" role="tablist" aria-label="Situações comuns">
@@ -628,7 +671,7 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
 }
 /* Lanterna: luz verde suave acompanha o cursor, com leve atraso */
 if(matchMedia('(hover: hover) and (pointer: fine)').matches){
-  document.querySelectorAll('.escuro').forEach(sec=>{
+  document.querySelectorAll('.escuro:not(.sem-luz)').forEach(sec=>{
     let tx=0,ty=0,cx=0,cy=0,ativo=false,rodando=false;
     const passo=()=>{const k=reduzirMov?1:.12;cx+=(tx-cx)*k;cy+=(ty-cy)*k;sec.style.setProperty('--lx',cx.toFixed(1)+'px');sec.style.setProperty('--ly',cy.toFixed(1)+'px');
       rodando=ativo&&(Math.abs(tx-cx)>.3||Math.abs(ty-cy)>.3);if(rodando)requestAnimationFrame(passo)};
