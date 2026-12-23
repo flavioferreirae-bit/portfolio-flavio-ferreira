@@ -309,6 +309,40 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 .escuro{position:relative;isolation:isolate;overflow:hidden}
 .escuro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--lx,50%) var(--ly,50%),rgba(124,252,0,.22),rgba(124,252,0,.07) 40%,transparent 70%);opacity:0;transition:opacity .8s var(--ease)}
 .escuro.lanterna::before{opacity:1}
+/* Dores: menu à esquerda, resposta à direita; só bordas, do preto ao verde */
+.dores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:3px solid #0E0E10;border-radius:18px;overflow:hidden;transition:border-color .5s var(--ease)}
+.dores:hover,.dores:focus-within{border-color:var(--green)}
+.dores-menu{display:flex;flex-direction:column}
+.dor{position:relative;flex:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:30px 30px;border:0;border-bottom:3px solid #0E0E10;background:none;color:#0E0E10;text-align:left;cursor:pointer;font:500 18px/1.4 'Poppins',system-ui,sans-serif;transition:border-color .5s var(--ease),color .3s}
+.dor:last-child{border-bottom:0}
+.dores:hover .dor,.dores:focus-within .dor{border-color:var(--green)}
+.dor::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--green);transform:scaleY(0);transition:transform .5s var(--ease)}
+.dor[aria-selected="true"]::before{transform:scaleY(1)}
+.dor-n{font:400 15px/1 'Sora',system-ui,sans-serif;color:var(--gray);transition:color .3s}
+.dor[aria-selected="true"] .dor-n{color:var(--blue)}
+.dor-tx{background:linear-gradient(transparent 62%,var(--green) 62%,var(--green) 92%,transparent 92%) no-repeat left/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s var(--ease)}
+.dor[aria-selected="true"] .dor-tx{background-size:100% 100%}
+.dor-seta{font-size:20px;color:var(--gray);transform:translateX(-6px);opacity:.4;transition:transform .5s var(--ease),opacity .4s,color .3s}
+.dor[aria-selected="true"] .dor-seta{transform:none;opacity:1;color:var(--blue)}
+.dor:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
+.dores-painel{position:relative;display:grid;border-left:3px solid #0E0E10;transition:border-color .5s var(--ease)}
+.dores:hover .dores-painel,.dores:focus-within .dores-painel{border-color:var(--green)}
+.dor-r{grid-area:1/1;padding:40px 44px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .5s var(--ease),transform .6s var(--ease),visibility 0s .5s}
+.dor-r.ativo{opacity:1;transform:none;visibility:visible;transition:opacity .5s var(--ease) .08s,transform .6s var(--ease) .08s,visibility 0s}
+.dor-r-n{font:300 44px/1 'Sora',system-ui,sans-serif;color:var(--blue);margin-bottom:18px}
+.dor-r h3{font-size:22px;line-height:1.35;font-weight:600;letter-spacing:-.01em;margin:0 0 22px;color:#0E0E10}
+.dor-r dt{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-top:16px}
+.dor-r dd{margin:4px 0 0;font-size:16px;color:#0E0E10}
+.dor-r dd.sol{color:var(--blue);font-weight:500}
+@media (max-width:860px){
+  .dores{grid-template-columns:1fr}
+  .dores-menu{display:none}
+  .dores-painel{border-left:0;min-height:0}
+  .dores-painel{display:block}
+  .dor-r{opacity:1;transform:none;visibility:visible;padding:30px 24px;border-bottom:3px solid #0E0E10}
+  .dor-r:last-child{border-bottom:0}
+  .dores:hover .dor-r{border-color:var(--green)}
+}
 </style>
 </head>
 <body>
@@ -367,31 +401,31 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 </div>
 
 <section aria-label="Situações comuns">
-  <div class="wrap pains">
-    <article class="pain rv">
-      <span class="pain-n">01</span>
-      <h3>Seus clientes te indicam, mas não te encontram no Google.</h3>
-      <dl>
-        <dt>Por que acontece</dt><dd>Sua presença está só no Instagram ou no boca a boca, e quem pesquisa seu nome não encontra nada que confirme a indicação.</dd>
-        <dt>Como resolvemos</dt><dd class="sol">Um site e um perfil no Google preparados para quem procura por você e pela sua região.</dd>
-      </dl>
-    </article>
-    <article class="pain rv">
-      <span class="pain-n">02</span>
-      <h3>Seu site não mostra a qualidade do seu trabalho.</h3>
-      <dl>
-        <dt>Por que acontece</dt><dd>Modelos genéricos, textos desatualizados e um visual que não conversa com o atendimento que você oferece.</dd>
-        <dt>Como resolvemos</dt><dd class="sol">Um design sob medida que traduz o seu cuidado, com informações claras e fáceis de encontrar.</dd>
-      </dl>
-    </article>
-    <article class="pain rv">
-      <span class="pain-n">03</span>
-      <h3>Você não tem tempo para cuidar disso sozinho.</h3>
-      <dl>
-        <dt>Por que acontece</dt><dd>Aprender ferramentas, escrever textos e resolver detalhes técnicos toma horas que você não tem.</dd>
-        <dt>Como resolvemos</dt><dd class="sol">A gente cuida de tudo, do planejamento à publicação. Você só conversa e aprova.</dd>
-      </dl>
-    </article>
+  <div class="wrap">
+    <div class="dores rv">
+      <div class="dores-menu" role="tablist" aria-label="Situações comuns">
+      <button class="dor" type="button" role="tab" id="dor-t1" aria-controls="dor-p1" aria-selected="true" tabindex="0"><span class="dor-n">01</span><span class="dor-t"><span class="dor-tx">Seus clientes te indicam, mas não te encontram no Google.</span></span><span class="dor-seta" aria-hidden="true">→</span></button>
+      <button class="dor" type="button" role="tab" id="dor-t2" aria-controls="dor-p2" aria-selected="false" tabindex="-1"><span class="dor-n">02</span><span class="dor-t"><span class="dor-tx">Seu site não mostra a qualidade do seu trabalho.</span></span><span class="dor-seta" aria-hidden="true">→</span></button>
+      <button class="dor" type="button" role="tab" id="dor-t3" aria-controls="dor-p3" aria-selected="false" tabindex="-1"><span class="dor-n">03</span><span class="dor-t"><span class="dor-tx">Você não tem tempo para cuidar disso sozinho.</span></span><span class="dor-seta" aria-hidden="true">→</span></button>
+      </div>
+      <div class="dores-painel">
+      <div class="dor-r ativo" role="tabpanel" id="dor-p1" aria-labelledby="dor-t1">
+        <span class="dor-r-n">01</span>
+        <h3>Seus clientes te indicam, mas não te encontram no Google.</h3>
+        <dl><dt>Por que acontece</dt><dd>Sua presença está só no Instagram ou no boca a boca, e quem pesquisa seu nome não encontra nada que confirme a indicação.</dd><dt>Como resolvemos</dt><dd class="sol">Um site e um perfil no Google preparados para quem procura por você e pela sua região.</dd></dl>
+      </div>
+      <div class="dor-r" role="tabpanel" id="dor-p2" aria-labelledby="dor-t2">
+        <span class="dor-r-n">02</span>
+        <h3>Seu site não mostra a qualidade do seu trabalho.</h3>
+        <dl><dt>Por que acontece</dt><dd>Modelos genéricos, textos desatualizados e um visual que não conversa com o atendimento que você oferece.</dd><dt>Como resolvemos</dt><dd class="sol">Um design sob medida que traduz o seu cuidado, com informações claras e fáceis de encontrar.</dd></dl>
+      </div>
+      <div class="dor-r" role="tabpanel" id="dor-p3" aria-labelledby="dor-t3">
+        <span class="dor-r-n">03</span>
+        <h3>Você não tem tempo para cuidar disso sozinho.</h3>
+        <dl><dt>Por que acontece</dt><dd>Aprender ferramentas, escrever textos e resolver detalhes técnicos toma horas que você não tem.</dd><dt>Como resolvemos</dt><dd class="sol">A gente cuida de tudo, do planejamento à publicação. Você só conversa e aprova.</dd></dl>
+      </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -603,6 +637,12 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
     sec.addEventListener('pointerleave',()=>{ativo=false;sec.classList.remove('lanterna')});
   });
 }
+/* Dores: o mouse no menu mostra a resposta ao lado */
+(()=>{const tabs=[...document.querySelectorAll('.dor')],pans=[...document.querySelectorAll('.dor-r')];
+  const sel=i=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});pans.forEach((p,j)=>p.classList.toggle('ativo',j===i))};
+  tabs.forEach((t,i)=>{t.addEventListener('mouseenter',()=>sel(i));t.addEventListener('focus',()=>sel(i));t.addEventListener('click',()=>sel(i));
+    t.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=(i+(e.key==='ArrowDown'?1:-1)+tabs.length)%tabs.length;tabs[n].focus()}})});
+})();
 </script>
 </body>
 </html>
