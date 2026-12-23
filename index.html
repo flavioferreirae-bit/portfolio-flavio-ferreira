@@ -271,6 +271,34 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 .pain:hover h3,.pain:hover dd,.pain:focus-within h3,.pain:focus-within dd{color:#0E0E10}
 .pain:hover dt,.pain:focus-within dt{color:rgba(14,14,16,.72)}
 .pain:hover dd.sol,.pain:focus-within dd.sol{color:#02267a}
+/* Para quem: fundo escuro, logo após a abertura */
+.escuro{background:#0E0E10;color:#fff}
+.escuro h2{color:#fff}
+.escuro .who{background:#fff;border-color:#fff;color:var(--ink)}
+/* FAQ sobre azul */
+.azul .acc-item,.azul .acc-item:first-child{border-color:rgba(255,255,255,.2)}
+.azul .acc-q{color:#fff}
+.azul .acc-q:hover{color:var(--green)}
+.azul .acc-i::before,.azul .acc-i::after{background:var(--green)}
+.azul .acc-a p{color:rgba(255,255,255,.78)}
+/* Chamada final em escuro */
+.final{background:#0E0E10}
+/* Surgir suave: ligado ao scroll onde o navegador permite */
+.rv{transition-duration:1.2s}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .rv{opacity:1;transform:none;transition:none;animation:rv-sobe linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    @keyframes rv-sobe{from{opacity:0;translate:0 48px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+  }
+}
+/* Para quem: vira verde no hover + brilho que segue o mouse */
+.who{position:relative;overflow:hidden;isolation:isolate;transition:background .45s var(--ease),transform .5s var(--ease),box-shadow .5s}
+.who::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.7),transparent 65%);opacity:0;transition:opacity .4s var(--ease)}
+.who h3,.who p{transition:color .45s var(--ease)}
+.escuro .who:hover,.escuro .who:focus-within{background:var(--green);border-color:var(--green);transform:translateY(-6px);box-shadow:0 24px 44px -20px rgba(124,252,0,.35)}
+.escuro .who:hover::before{opacity:1}
+.escuro .who:hover h3{color:#0E0E10}
+.escuro .who:hover p{color:rgba(14,14,16,.78)}
 </style>
 </head>
 <body>
@@ -308,10 +336,23 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   </div>
 </section>
 
+<section class="escuro" id="para-quem">
+  <div class="wrap">
+    <h2 class="rv">Para quem <em class="verde">cuida de pessoas.</em></h2>
+    <div class="who-grid">
+      <div class="who rv"><h3>Clínicas odontológicas</h3><p>Tratamentos explicados com clareza para o paciente decidir com segurança.</p></div>
+      <div class="who rv"><h3>Escritórios de advocacia</h3><p>Presença sóbria e informativa, dentro do que a OAB permite.</p></div>
+      <div class="who rv"><h3>Psicólogos e terapeutas</h3><p>Um primeiro contato acolhedor, que respeita o momento de quem procura ajuda.</p></div>
+      <div class="who rv"><h3>Nutricionistas</h3><p>Sua forma de atender mostrada com leveza e credibilidade.</p></div>
+      <div class="who rv"><h3>Clínicas de saúde</h3><p>Estrutura, equipe e especialidades organizadas em um só lugar.</p></div>
+    </div>
+  </div>
+</section>
+
 <div class="mq" aria-hidden="true">
   <div class="mq-track">
-    <ul><li>Clínicas odontológicas</li><li>Escritórios de advocacia</li><li>Psicólogos e terapeutas</li><li>Nutricionistas</li><li>Clínicas de saúde</li><li>Landing pages</li><li>Sites institucionais</li></ul>
-    <ul><li>Clínicas odontológicas</li><li>Escritórios de advocacia</li><li>Psicólogos e terapeutas</li><li>Nutricionistas</li><li>Clínicas de saúde</li><li>Landing pages</li><li>Sites institucionais</li></ul>
+    <ul><li>Landing pages</li><li>Sites institucionais</li><li>Design sob medida</li><li>Escuta antes de criar</li><li>Dentro das regras da sua profissão</li><li>Acompanhamento depois da entrega</li></ul>
+    <ul><li>Landing pages</li><li>Sites institucionais</li><li>Design sob medida</li><li>Escuta antes de criar</li><li>Dentro das regras da sua profissão</li><li>Acompanhamento depois da entrega</li></ul>
   </div>
 </div>
 
@@ -375,24 +416,10 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   </div>
 </section>
 
-<section id="para-quem">
-  <div class="wrap">
-    <div class="eyebrow rv">Para quem</div>
-    <h2 class="rv">Para quem <span class="marca-verde">cuida de pessoas.</span></h2>
-    <div class="who-grid">
-      <div class="who rv"><h3>Clínicas odontológicas</h3><p>Tratamentos explicados com clareza para o paciente decidir com segurança.</p></div>
-      <div class="who rv"><h3>Escritórios de advocacia</h3><p>Presença sóbria e informativa, dentro do que a OAB permite.</p></div>
-      <div class="who rv"><h3>Psicólogos e terapeutas</h3><p>Um primeiro contato acolhedor, que respeita o momento de quem procura ajuda.</p></div>
-      <div class="who rv"><h3>Nutricionistas</h3><p>Sua forma de atender mostrada com leveza e credibilidade.</p></div>
-      <div class="who rv"><h3>Clínicas de saúde</h3><p>Estrutura, equipe e especialidades organizadas em um só lugar.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="azul" id="metodo">
+<section id="metodo">
   <div class="wrap">
     <div class="eyebrow rv">Como trabalhamos</div>
-    <h2 class="rv">Um caminho claro, do primeiro contato ao <em class="verde">site no ar.</em></h2>
+    <h2 class="rv">Um caminho claro, do primeiro contato ao <span class="marca-verde">site no ar.</span></h2>
     <ol class="steps">
       <li class="rv"><span class="num">01</span><h3>Conversa</h3><p>Entendemos seu trabalho, seu público e o que você quer alcançar.</p></li>
       <li class="rv"><span class="num">02</span><h3>Planejamento</h3><p>Definimos as páginas, os textos e o caminho que o visitante vai percorrer.</p></li>
@@ -407,10 +434,10 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   </div>
 </section>
 
-<section>
+<section class="azul">
   <div class="wrap">
     <div class="eyebrow rv">Nosso compromisso</div>
-    <h2 class="rv">O que você pode <span class="marca-verde">esperar da gente.</span></h2>
+    <h2 class="rv">O que você pode <em class="verde">esperar da gente.</em></h2>
     <div class="commit-grid">
       <div class="commit rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg></div>
@@ -431,11 +458,11 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   </div>
 </section>
 
-<section class="azul" id="estudio">
+<section id="estudio">
   <div class="wrap studio-grid">
     <div class="studio-text">
       <div class="eyebrow rv">O estúdio</div>
-      <h2 class="rv">Quem cuida do <em class="verde">seu site.</em></h2>
+      <h2 class="rv">Quem cuida do <span class="marca-verde">seu site.</span></h2>
       <p class="rv">O Kerning Studio nasceu para ajudar profissionais que fazem um ótimo trabalho a serem encontrados e escolhidos com confiança. Cada projeto é acompanhado de perto, do primeiro contato à publicação.</p>
       <div class="kerning rv">
         <small>Por que Kerning</small>
@@ -446,7 +473,7 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
   </div>
 </section>
 
-<section id="duvidas">
+<section class="azul" id="duvidas">
   <div class="wrap">
     <div class="eyebrow rv">Perguntas frequentes</div>
     <h2 class="rv">Dúvidas comuns antes de começar.</h2>
@@ -551,6 +578,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   if(lenis)lenis.scrollTo(alvo,{offset:-60,duration:1.4});
   else alvo.scrollIntoView({behavior:reduzirMov?'auto':'smooth'});
 }));
+/* Brilho que segue o mouse nos cartões de "Para quem" */
+if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.querySelectorAll('.who').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+}
 </script>
 </body>
 </html>
