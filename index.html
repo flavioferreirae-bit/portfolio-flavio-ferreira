@@ -409,7 +409,7 @@ header.sobre-azul .logo-marca{--logo-studio:#B0B9CC;--balao:var(--green);--balao
 #solucoes{position:relative;isolation:isolate;overflow:hidden}
 #solucoes::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/pattern-baloes.svg) 0 0/199px auto;-webkit-mask-image:radial-gradient(ellipse 52% 34% at 32% 12%,rgba(0,0,0,.25) 45%,#000 100%);mask-image:radial-gradient(ellipse 52% 34% at 32% 12%,rgba(0,0,0,.25) 45%,#000 100%)}
 /* Cursor: bola verde com contorno azul, para aparecer também no claro e nos botões verdes; só com mouse */
-@media (hover:hover) and (pointer:fine){html{cursor:url(img/cursor.svg) 10 10,url(img/cursor.png) 10 10,auto}a,button,summary,label,[role="button"],[role="tab"],.sx{cursor:url(img/cursor-link.svg) 10 2,url(img/cursor-link.png) 10 2,pointer!important}}
+@media (hover:hover) and (pointer:fine){html{cursor:url(img/cursor.svg) 10 10,url(img/cursor.png) 10 10,auto}a,button,summary,label,[role="button"],[role="tab"],.sx{cursor:url(img/cursor-seta.svg) 2 2,url(img/cursor-seta.png) 2 2,pointer!important}}
 /* Clique: fumaça verde que se espalha e some, sem bordas */
 .fumaca{position:fixed;z-index:9999;width:0;height:0;pointer-events:none}
 .fumaca i{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle,rgba(124,252,0,.36),rgba(124,252,0,.15) 38%,transparent 70%);opacity:0;animation:fumaca .95s cubic-bezier(.15,.7,.3,1) forwards}
