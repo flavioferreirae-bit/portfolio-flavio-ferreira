@@ -428,6 +428,20 @@ header.sobre-azul .logo-marca{--logo-studio:#B0B9CC;--balao:var(--green);--balao
 .studio-text>h2{grid-row:3}
 .studio-text>p{grid-row:4}
 .studio-text>.kerning{grid-row:1 / -1;align-self:center}
+/* Quadro do significado: citação em azul; as aspas são dois balões da marca */
+.studio-text>.kerning{background:var(--azul-sec);border:0;padding:40px 40px 34px;color:#fff}
+.aspas{display:block;width:62px;height:auto;fill:var(--green)}
+.kerning blockquote{margin:0;padding:0;border:0}
+.studio-text>.kerning p{margin-top:16px!important;color:rgba(255,255,255,.82)!important}
+.studio-text>.kerning .cita{margin-top:24px!important;font-size:clamp(21px,1.9vw,25px)!important;line-height:1.38!important;font-weight:500;letter-spacing:-.015em;color:#fff!important}
+.cita strong{font-weight:600;color:var(--green)}
+.kerning footer{all:unset;display:block;margin-top:22px;font:600 17px/1.3 'Poppins',system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
+.studio-text>.kerning .valores{margin-top:26px;padding-top:22px;border-top-color:rgba(255,255,255,.2)}
+.studio-text>.kerning small{color:#B0B9CC}
+.studio-text>.kerning .valores ul{gap:6px 0}
+.studio-text>.kerning .valores li{padding:0;border-radius:0;background:none;color:#fff;font:600 17px/1.4 'Poppins',system-ui,sans-serif}
+.studio-text>.kerning .valores li+li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 14px;border-radius:50%;background:var(--green);vertical-align:middle}
+@media (max-width:860px){.studio-text>.kerning{padding:30px 26px 28px}.studio-text>.kerning .valores li{font-size:15px}.studio-text>.kerning .valores li+li::before{width:5px;height:5px;margin:0 8px}}
 @media (max-width:860px){.studio-text{display:block}}
 </style>
 </head>
@@ -601,9 +615,12 @@ header.sobre-azul .logo-marca{--logo-studio:#B0B9CC;--balao:var(--green);--balao
       <h2 class="rv">Quem cuida do <span class="marca-verde">seu site.</span></h2>
       <p class="rv">O Kerning Studio nasceu para ajudar profissionais que fazem um ótimo trabalho a serem encontrados e escolhidos com confiança. Cada projeto é acompanhado de perto, do primeiro contato à publicação.</p>
       <div class="kerning rv">
-        <small>O que significa Kerning</small>
-        <p>No design, kerning é o ajuste do espaço entre as letras até que tudo fique em equilíbrio. É um trabalho de cuidado e de olhar criativo: nada fica fora do lugar, nada fica sem vida. É assim que pensamos cada projeto.</p>
-        <p>A gente faz o mesmo com o seu trabalho: organiza, equilibra e dá forma criativa ao que você já faz de melhor.</p>
+        <svg class="aspas" viewBox="0 0 1104 511" aria-hidden="true" focusable="false"><path d="M42 0H482A42 42 0 0 1 524 42V379L400.8 502.2A28 28 0 0 1 353 482.4V379H42A42 42 0 0 1 0 337V42A42 42 0 0 1 42 0Z"/><path transform="translate(580 0)" d="M42 0H482A42 42 0 0 1 524 42V379L400.8 502.2A28 28 0 0 1 353 482.4V379H42A42 42 0 0 1 0 337V42A42 42 0 0 1 42 0Z"/></svg>
+        <blockquote>
+          <p class="cita"><strong>Kerning</strong> é o ajuste do espaço entre as letras até que tudo fique em equilíbrio.</p>
+          <p>É cuidado e olhar criativo: nada fora do lugar, nada sem vida. A gente faz o mesmo com o seu trabalho: organiza, equilibra e dá forma criativa ao que você já faz de melhor.</p>
+          <footer>Kerning Studio</footer>
+        </blockquote>
         <div class="valores">
           <small>Nossos valores</small>
           <ul><li>Equilíbrio</li><li>Ordem</li><li>Criatividade</li></ul>
