@@ -315,6 +315,9 @@ header.scrolled:not(.sobre-azul) .nav{height:62px}
 /* Situações comuns: balões em contorno, bem apagados sobre o preto */
 .com-contorno::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/pattern-contorno.svg) 50% -175px/279px auto;opacity:.1}
 @media (max-width:860px){.com-contorno::after{background-position:50% -151px;background-size:230px auto}}
+/* Chamada final: o contorno surge à direita, longe do texto */
+.final.com-contorno::after{background-position:100% -60px;background-size:340px auto;opacity:.13;-webkit-mask-image:linear-gradient(90deg,transparent 62%,#000 88%);mask-image:linear-gradient(90deg,transparent 62%,#000 88%)}
+@media (max-width:860px){.final.com-contorno::after{background-position:50% calc(100% + 143px);background-size:230px auto;-webkit-mask-image:linear-gradient(180deg,transparent 81%,#000 92%);mask-image:linear-gradient(180deg,transparent 81%,#000 92%)}}
 /* Dores: bloco off-white compacto, destaque azul que desliza + trilho de progresso */
 .dores{background:#F8F8FF;border-radius:22px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px}
 .dores-menu{position:relative;display:flex;flex-direction:column}
@@ -609,7 +612,7 @@ header.sobre-azul .logo-marca{--logo-web:#B0B9CC;--balao:var(--green);--balao-tr
   </div>
 </section>
 
-<section class="final escuro" id="contato">
+<section class="final escuro com-contorno" id="contato">
   <div class="wrap">
     <div class="eyebrow rv">Vamos começar</div>
     <h2 class="rv">Vamos conversar sobre <em class="verde">o seu site?</em></h2>
