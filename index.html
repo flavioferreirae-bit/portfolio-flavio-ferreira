@@ -408,6 +408,8 @@ header.sobre-azul .logo-marca{--logo-studio:#B0B9CC;--balao:var(--green);--balao
 /* O que fazemos: pattern de balões, tom sobre tom, mais leve atrás do título */
 #solucoes{position:relative;isolation:isolate;overflow:hidden}
 #solucoes::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/pattern-baloes.svg) 0 0/199px auto;-webkit-mask-image:radial-gradient(ellipse 52% 34% at 32% 12%,rgba(0,0,0,.25) 45%,#000 100%);mask-image:radial-gradient(ellipse 52% 34% at 32% 12%,rgba(0,0,0,.25) 45%,#000 100%)}
+/* Cursor: bola verde com contorno azul, para aparecer também no claro e nos botões verdes; só com mouse */
+@media (hover:hover) and (pointer:fine){html{cursor:url(img/cursor.svg) 10 10,url(img/cursor.png) 10 10,auto}a,button,summary,label,[role="button"],[role="tab"],.sx{cursor:url(img/cursor-link.svg) 18 18,url(img/cursor-link.png) 18 18,pointer!important}}
 /* Compromissos: sem ícones, título com marcador verde */
 .commit h3{margin:0 0 12px;line-height:1.45}
 .commit .marca-verde{-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -442,7 +444,7 @@ header.sobre-azul .logo-marca{--logo-studio:#B0B9CC;--balao:var(--green);--balao
       <li><a href="#metodo">Como trabalhamos</a></li>
       <li><a href="#estudio">O estúdio</a></li>
     </ul>
-    <a class="btn btn-primary js-diag" href="#">Agendar diagnóstico</a>
+    <a class="btn btn-primary js-orcamento" href="#">Solicitar orçamento</a>
   </div>
 </header>
 
@@ -456,7 +458,7 @@ header.sobre-azul .logo-marca{--logo-studio:#B0B9CC;--balao:var(--green);--balao
     </picture>
   </figure>
   <div class="hero-texto">
-    <span class="rotulo">Kerning Studio · Criação de sites</span>
+    <span class="rotulo">Criação de sites</span>
     <h1><strong>Sites feitos</strong> com o mesmo cuidado que você tem com <strong class="verde">seus clientes.</strong></h1>
     <p class="apoio">Landing pages e sites institucionais para profissionais, clínicas e escritórios.</p>
     <a class="botao js-diag" href="#" data-magnetic>Agendar um diagnóstico de posicionamento
@@ -661,6 +663,7 @@ header.sobre-azul .logo-marca{--logo-studio:#B0B9CC;--balao:var(--green);--balao
 <script>
 const PHONE='5598984665027';
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('.js-orcamento').forEach(a=>{a.href=wa('Olá! Gostaria de solicitar um orçamento de site com o Kerning Studio.');a.target='_blank';a.rel='noopener'});
 document.querySelectorAll('.js-diag').forEach(a=>{a.href=wa('Olá! Gostaria de agendar um diagnóstico de posicionamento com o Kerning Studio.');a.target='_blank';a.rel='noopener'});
 document.querySelectorAll('.js-wa').forEach(a=>{a.href=wa('Olá! Vim pelo site do Kerning Studio.');a.target='_blank';a.rel='noopener'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
